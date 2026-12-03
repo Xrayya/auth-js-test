@@ -8,7 +8,8 @@
     "@auth/drizzle-adapter": "^1.11.3",
     "@hono/auth-js": "^1.1.2",
     "drizzle-orm": "^0.45.4",
-    "hono": "^4.13.16"
+    "hono": "^4.13.16",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/bun": "latest",
