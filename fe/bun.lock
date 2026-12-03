@@ -5,6 +5,7 @@
     "": {
       "name": "auth-js-test-front-end",
       "dependencies": {
+        "@auth/core": "^0.41.3",
         "@hono/auth-js": "^1.1.2",
         "@tailwindcss/vite": "^4.1.18",
         "@tanstack/react-devtools": "0.10.15",

@@ -1,7 +1,8 @@
-import { z } from "zod";
+import { string, z } from 'zod'
 
 const envSchema = z.object({
-  AUTH_URL: z.url()
-});
+  VITE_AUTH_BASE_URL: z.url(),
+  VITE_AUTH_BASE_PATH: string().startsWith('/'),
+})
 
-export const env = envSchema.parse(import.meta.env);
+export const env = envSchema.parse(import.meta.env)

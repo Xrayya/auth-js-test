@@ -1,14 +1,26 @@
+import { signIn, signOut, useSession } from '@hono/auth-js/react'
 import { createFileRoute } from '@tanstack/react-router'
 
-export const Route = createFileRoute('/')({ component: Home })
+export const Route = createFileRoute('/')({
+  component: RouteComponent,
+})
 
-function Home() {
-  return (
-    <div className="p-8">
-      <h1 className="text-4xl font-bold">Welcome to TanStack Start</h1>
-      <p className="mt-4 text-lg">
-        Edit <code>src/routes/index.tsx</code> to get started.
-      </p>
-    </div>
-  )
+function RouteComponent() {
+  const { data: session, status } = useSession()
+
+  if (status === 'loading') {
+    return <button disabled>Loading...</button>
+  }
+
+  if (session) {
+    return (
+      <div>
+        <span>Signed in as {session.user?.name}</span>
+        <button onClick={() => signOut()}>Sign out</button>
+      </div>
+    )
+  }
+
+  // Pass a provider ID (e.g., 'github', 'google') or call signIn() with no arguments for the default sign-in page
+  return <button onClick={() => signIn('google')}>Sign in with Google</button>
 }

@@ -4,6 +4,7 @@ import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 
 import '../styles.css'
+import { SessionProvider } from '@hono/auth-js/react'
 
 export const Route = createRootRoute({
   component: RootComponent,
@@ -12,7 +13,9 @@ export const Route = createRootRoute({
 function RootComponent() {
   return (
     <>
-      <Outlet />
+      <SessionProvider>
+        <Outlet />
+      </SessionProvider>
       <TanStackDevtools
         config={{
           position: 'bottom-right',
