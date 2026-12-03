@@ -10,10 +10,13 @@ import { db } from "./db/db";
 
 const app = new Hono();
 
-app.use("*", cors({
-  origin: "http://localhost:3001",
-  credentials: true,
-}))
+app.use(
+  "*",
+  cors({
+    origin: "http://localhost:3001",
+    credentials: true,
+  }),
+);
 
 app.use(logger());
 
@@ -25,6 +28,7 @@ app.use(
   "*",
   initAuthConfig((_) => ({
     basePath: "/auth",
+    redirectProxyUrl: env.AUTH_REDIRECT_PROXY_URL,
     adapter: DrizzleAdapter(db, {
       usersTable: users,
       accountsTable: accounts,
